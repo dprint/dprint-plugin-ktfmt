@@ -8,9 +8,15 @@
     "**/build",
     "**/.gradle",
     "**/.kotlin",
+    "**/dist",
+    "**/npm-dist",
+    "**/npm-binaries",
+    "**/release-zips",
+    "**/*.generated.yml",
     "gradlew",
     "gradlew.bat",
-    "mise.lock"
+    "mise.lock",
+    "deno.lock"
   ],
   "json": { "preferSingleLine": true },
   "markdown": { "textWrap": "always" },
@@ -23,6 +29,7 @@
     ]
   },
   "plugins": [
+    "npm:@dprint/typescript@0.96.1",
     "npm:@dprint/json@0.25.2",
     "npm:@dprint/markdown@0.26.0",
     "npm:@dprint/toml@0.9.0",

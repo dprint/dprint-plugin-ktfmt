@@ -1,0 +1,6 @@
+{
+  "imports": {
+    "automation": "jsr:@dprint/automation@0.17.0",
+    "gagen": "jsr:@david/gagen@^0.8.0"
+  }
+}

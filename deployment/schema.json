@@ -1,7 +1,16 @@
 {
   "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://plugins.dprint.dev/dprint/dprint-plugin-ktfmt/0.0.0/schema.json",
   "title": "dprint-plugin-ktfmt configuration",
   "type": "object",
+  "x-plugin": {
+    "displayName": "ktfmt",
+    "description": "ktfmt (Kotlin) wrapper plugin.",
+    "keywords": ["kotlin", "kt", "kts", "ktfmt"],
+    "configKey": "ktfmt",
+    "fileExtensions": ["kt", "kts"],
+    "configExcludes": []
+  },
   "properties": {
     "style": {
       "description": "The ktfmt style to start from. The other options override its settings.",

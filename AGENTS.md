@@ -20,17 +20,26 @@ executable with GraalVM native-image.
   `src/main/resources/META-INF/native-image/ktfmt/`: native-image configuration
   copied from ktfmt's own native build. `.../native-image/dprint-plugin-ktfmt/`
   registers this plugin's resources (licenses, `plugin.properties`).
-- `schema.json`: config JSON schema, shipped as a release asset. `ConfigTest`
-  checks its keys against `Config.kt`.
+- `VERSION`: plugin semver version, read by `build.gradle.kts` and the release
+  and packaging scripts.
+- `deployment/schema.json` and `deployment/overview.md`: config JSON schema and
+  dprint.dev overview shipped as release metadata. `ConfigTest` checks the
+  schema's keys against `Config.kt`.
 - `src/test/resources/parity/`: golden ktfmt CLI outputs per style (`.txt` so
   this repo's formatter skips them).
 - `tests/plugin.bats`: integration tests running real dprint on the packaged
   plugin.
 - `scripts/`: packaging (`package.sh`, `plugin-json.sh`), parity against the
-  ktfmt CLI (`parity.sh`, `parity-okhttp.sh`), and the Windows CI smoke test
-  (`smoke.sh`).
-- `.github/workflows/`: `ci.yml` and `release.yml` share the native build matrix
-  in `native.yml`.
+  ktfmt CLI (`parity.sh`, `parity-okhttp.sh`), the Windows CI smoke test
+  (`smoke.sh`), and Deno release/update scripts (`create_plugin_file.ts`,
+  `create_npm_packages.ts`, `publish_npm_packages.ts`,
+  `generate_release_notes.ts`, `update.ts`).
+- `.github/workflows/*.ts`: generate the `*.generated.yml` workflows with gagen.
+  Never hand-edit the YAML. Run `deno run -A <file>.ts` to regenerate, and `deno
+  run -A <file>.ts --lint` to verify.
+- `.github/scripts/`: release preparation (`release_prepare.ts`), macOS signing
+  and notarization (`sign_and_notarize_macos.sh`), and Verdaccio npm install
+  verification (`verify_npm_install.mjs`).
 
 ## Dev tool commands
 
@@ -49,9 +58,11 @@ Use `mise tasks ls --all` for the full task list.
 
 ## Project invariants
 
-- The release tag is the version: bare semver whose major.minor is the bundled
-  ktfmt's (`0.65.N` for ktfmt 0.65). Pushing it builds, tests, and publishes the
-  GitHub release; untagged builds report `0.0.0`.
+- The plugin version lives in `VERSION`, bare semver and independent of ktfmt's.
+  The Release workflow bumps `VERSION` and dispatches `publish.generated.yml`,
+  which builds, signs/notarizes macOS binaries, verifies the npm packages in
+  Verdaccio, and publishes the GitHub release and npm packages after approval in
+  the `release` environment.
 - Release zips contain only the executable, named `dprint-plugin-ktfmt[.exe]`,
   at the root.
 - stdout carries only protocol messages; `main` points `System.out` at stderr.

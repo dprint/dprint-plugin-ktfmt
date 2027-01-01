@@ -1,22 +1,28 @@
 # dprint-plugin-ktfmt
 
-A [dprint](https://dprint.dev) plugin that formats Kotlin (`.kt` and `.kts`)
-with [ktfmt](https://github.com/Kotlin/ktfmt). Its output matches the ktfmt
-CLI's.
+[![npm version](https://img.shields.io/npm/v/@dprint/ktfmt.svg)](https://www.npmjs.com/package/@dprint/ktfmt)
+[![CI](https://github.com/dprint/dprint-plugin-ktfmt/workflows/CI/badge.svg)](https://github.com/dprint/dprint-plugin-ktfmt/actions?query=workflow%3ACI)
 
-## Setup
+Adapter for [ktfmt](https://github.com/Kotlin/ktfmt) for use as a formatting
+process plugin in [dprint](https://github.com/dprint/dprint). It formats Kotlin
+(`.kt` and `.kts`) files and matches the ktfmt CLI's output.
 
-```sh
-dprint add sargunv/dprint-plugin-ktfmt
+Originally created by [Sargun Vohra](https://github.com/sargunv).
+
+## Install
+
+[Install](https://dprint.dev/install/) and [setup](https://dprint.dev/setup/)
+dprint.
+
+Then in your project's directory with a dprint.json file, run:
+
+```shellsession
+dprint add ktfmt
 ```
 
-This adds an entry like the following to your dprint config:
-
-```jsonc
-{
-  "plugins": ["https://plugins.dprint.dev/sargunv/ktfmt-0.65.0.json@<checksum>"]
-}
-```
+Note: This is a process plugin that runs a standalone native executable (not
+sandboxed like Wasm plugins). You do not need Java or ktfmt installed on your
+machine.
 
 ## Configuration
 
@@ -48,10 +54,7 @@ with spaces.
 
 `.editorconfig` files are not read, and range formatting is not supported.
 
-## Versioning
-
-The plugin version tracks ktfmt's: plugin `0.65.0` bundles ktfmt `0.65`.
-Upgrading the plugin may change formatting the same way upgrading ktfmt would.
+For an overview of the config, see https://dprint.dev/plugins/ktfmt/config/
 
 ## Platforms
 
@@ -67,6 +70,17 @@ machine:
 | dprint-plugin-exec + ktfmt on the JVM      | 40.6 s |
 | dprint-plugin-exec + ktfmt's native binary | 1.11 s |
 | dprint-plugin-ktfmt                        | 0.8 s  |
+
+## Versioning
+
+This repo automatically upgrades to the latest version of ktfmt once a day. You
+can check which version of ktfmt is being used by looking at
+`org.jetbrains.kotlinx:ktfmt` in the `build.gradle.kts` file in this repo:
+
+https://github.com/dprint/dprint-plugin-ktfmt/blob/main/build.gradle.kts
+
+The version of this plugin does not reflect the version of ktfmt. Upgrading the
+plugin may change formatting the same way upgrading ktfmt would.
 
 ## License
 

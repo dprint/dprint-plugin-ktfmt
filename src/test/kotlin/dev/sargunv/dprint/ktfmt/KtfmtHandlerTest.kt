@@ -24,9 +24,11 @@ class KtfmtHandlerTest {
     assertEquals(
       Json.parseToJsonElement(
           """{"name":"dprint-plugin-ktfmt","version":"$v","configKey":"ktfmt",
-            |"helpUrl":"https://github.com/sargunv/dprint-plugin-ktfmt",
-            |"configSchemaUrl":"https://plugins.dprint.dev/sargunv/dprint-plugin-ktfmt/$v/schema.json",
-            |"updateUrl":"https://plugins.dprint.dev/sargunv/dprint-plugin-ktfmt/latest.json"}"""
+            |"helpUrl":"https://dprint.dev/plugins/ktfmt",
+            |"configSchemaUrl":"https://plugins.dprint.dev/dprint/dprint-plugin-ktfmt/$v/schema.json",
+            |"updateUrl":"https://plugins.dprint.dev/dprint/dprint-plugin-ktfmt/latest.json",
+            |"supportsRangeFormatting":false,"skipStableFormat":false,
+            |"allowPluginOverrideConfig":true}"""
             .trimMargin(),
         )
         .jsonObject,

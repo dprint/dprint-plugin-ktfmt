@@ -131,7 +131,7 @@ class ConfigTest {
 
   @Test
   fun schemaCoversResolvedConfig() {
-    val schema = Json.parseToJsonElement(File("schema.json").readText()).jsonObject
+    val schema = Json.parseToJsonElement(File("deployment/schema.json").readText()).jsonObject
     assertEquals(
       resolved().keys + "useTabs",
       schema.getValue("properties").jsonObject.keys,
