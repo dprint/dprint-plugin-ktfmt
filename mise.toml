@@ -73,7 +73,7 @@ run = ["mise run check", "mise run build", "mise run test:integration"]
 [tasks._ktfmt]
 hide = true
 # Keep the JVM quiet on stdout: dprint exec reads it as the formatted file.
-run = 'java -XX:+UseSerialGC -XX:TieredStopAtLevel=1 -XX:-UsePerfData -Xlog:disable -Xlog:all=warning:stderr -jar {{ tools["aqua:facebook/ktfmt"].path }}/ktfmt'
+run = 'java -XX:+UseSerialGC -XX:TieredStopAtLevel=1 -XX:-UsePerfData -Xlog:disable -Xlog:all=warning:stderr -jar {{ tools["aqua:facebook/ktfmt"].path }}/ktfmt.jar'
 
 [hooks]
 postinstall = ["hk install --mise"]
