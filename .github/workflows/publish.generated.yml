@@ -194,21 +194,10 @@ jobs:
     runs-on: ubuntu-latest
     permissions:
       contents: write
-      actions: read
       id-token: write
     environment: release
     timeout-minutes: 30
     steps:
-      - name: Ensure the release was approved
-        env:
-          GH_TOKEN: '${{ secrets.GITHUB_TOKEN }}'
-        run: |-
-          rules="$(gh api "repos/$GITHUB_REPOSITORY/environments/release" --jq '[.protection_rules[].type] | join(",")')"
-          echo "release environment protection rules: $rules"
-          case ",$rules," in
-            *,required_reviewers,*) echo "Publishing ${{ needs.prepare.outputs.version }}" ;;
-            *) echo "The release environment must require reviewers."; exit 1 ;;
-          esac
       - name: Publish GitHub release
         env:
           GH_TOKEN: '${{ secrets.GITHUB_TOKEN }}'

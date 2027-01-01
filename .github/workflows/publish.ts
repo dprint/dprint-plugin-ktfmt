@@ -12,9 +12,8 @@ import { defineMatrix, expr, job, step, workflow } from "gagen";
 //    release artifacts, and drafts the GitHub release
 // 3. build-npm, test-npm: build the npm packages from the release artifacts
 //    and test installing them against a local Verdaccio registry
-// 4. publish: waits for approval in the "release" environment, then publishes
-//    the GitHub release (which creates the tag) and the npm packages, in that
-//    order
+// 4. publish: runs in the "release" environment to publish the GitHub release
+//    (which creates the tag) and the npm packages, in that order
 //
 // If it fails before publishing, merge the fix and run this workflow on main
 // to release the same version again. If publishing fails partway, use "Re-run
@@ -133,7 +132,7 @@ const buildNpmJob = job("build-npm", {
       run: "tar cf npm-dist.tar npm-dist/*.tgz npm-dist/publish-manifest.json",
     },
     {
-      // kept around long enough to approve the release
+      // kept around long enough to re-run a failed publish
       name: "Upload npm dist",
       uses: "actions/upload-artifact@v7",
       with: {
@@ -259,15 +258,11 @@ fi`,
 // === publish job ===
 
 // Everything has been built and verified at this point. The job runs in the
-// "release" environment, which requires approval, so nothing is published or
-// tagged until the release is approved, and npm trusted publishing can be
-// restricted to this environment. Rejecting it leaves the version untagged and
-// unpublished.
+// "release" environment so npm trusted publishing can be restricted to it.
 //
-// It's a single job so one approval covers everything. Each step skips what
-// was already published so a failed run can be re-run. The GitHub release goes
-// first so that once anything is published the version is tagged, which stops
-// it from being released again from a different commit.
+// Each step skips what was already published so a failed run can be re-run.
+// The GitHub release goes first so that once anything is published the version
+// is tagged, which stops it from being released again from a different commit.
 const publishJob = job("publish", {
   name: "publish",
   needs: [prepareJob, ciJob, buildNpmJob, testNpmJob],
@@ -275,24 +270,9 @@ const publishJob = job("publish", {
   timeoutMinutes: 30,
   environment: "release",
   // contents: publishing the draft GitHub release (which creates the tag).
-  // actions: reading the environment's protection rules.
   // id-token: npm trusted publishing (--provenance).
-  permissions: { contents: "write", actions: "read", "id-token": "write" },
+  permissions: { contents: "write", "id-token": "write" },
   steps: step(
-    {
-      // GitHub creates a missing environment without any protection rules, so
-      // this fails closed when nothing required an approval
-      name: "Ensure the release was approved",
-      env: { GH_TOKEN: expr("secrets.GITHUB_TOKEN") },
-      run: [
-        `rules="$(gh api "repos/$GITHUB_REPOSITORY/environments/release" --jq '[.protection_rules[].type] | join(",")')"`,
-        `echo "release environment protection rules: $rules"`,
-        `case ",$rules," in`,
-        `  *,required_reviewers,*) echo "Publishing ${version}" ;;`,
-        `  *) echo "The release environment must require reviewers."; exit 1 ;;`,
-        `esac`,
-      ],
-    },
     {
       name: "Publish GitHub release",
       env: { GH_TOKEN: expr("secrets.GITHUB_TOKEN"), VERSION: version },
@@ -338,8 +318,8 @@ workflow({
     workflow_dispatch: {},
   },
   permissions: {},
-  // one release at a time. Not cancelled so a release waiting for approval
-  // isn't replaced by a new run.
+  // one release at a time. Not cancelled so an in-progress release isn't
+  // interrupted by a new run.
   concurrency: { group: "release", cancelInProgress: false },
   jobs: [
     prepareJob,

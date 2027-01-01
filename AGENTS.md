@@ -61,8 +61,8 @@ Use `mise tasks ls --all` for the full task list.
 - The plugin version lives in `VERSION`, bare semver and independent of ktfmt's.
   The Release workflow bumps `VERSION` and dispatches `publish.generated.yml`,
   which builds, signs/notarizes macOS binaries, verifies the npm packages in
-  Verdaccio, and publishes the GitHub release and npm packages after approval in
-  the `release` environment.
+  Verdaccio, and publishes the GitHub release and npm packages in the `release`
+  environment.
 - Release zips contain only the executable, named `dprint-plugin-ktfmt[.exe]`,
   at the root.
 - stdout carries only protocol messages; `main` points `System.out` at stderr.

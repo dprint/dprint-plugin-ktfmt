@@ -4,8 +4,7 @@ import { expr, job, step, workflow } from "gagen";
 // Starts a release. Pushes the version bump commit to main without tagging it,
 // then starts the "Release build and publish" workflow (publish.ts) on main.
 // That's a separate run so its commit is the bump commit, which is what npm
-// provenance names. It verifies everything and then waits for approval before
-// tagging and publishing.
+// provenance names. It verifies everything before tagging and publishing.
 workflow({
   name: "Release",
   on: {
