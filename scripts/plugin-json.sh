@@ -18,7 +18,7 @@ version="$(plugin_version)"
 
 base="./"
 if $release; then
-  base="https://plugins.dprint.dev/sargunv/$plugin_name/$version/asset/"
+  base="https://plugins.dprint.dev/dprint/$plugin_name/$version/asset/"
 fi
 
 entries=""

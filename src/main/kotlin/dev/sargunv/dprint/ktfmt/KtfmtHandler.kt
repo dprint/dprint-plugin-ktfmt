@@ -25,12 +25,15 @@ internal object KtfmtHandler : PluginHandler<ResolvedConfig> {
     put("name", "dprint-plugin-ktfmt")
     put("version", PLUGIN_VERSION)
     put("configKey", "ktfmt")
-    put("helpUrl", "https://github.com/sargunv/dprint-plugin-ktfmt")
+    put("helpUrl", "https://dprint.dev/plugins/ktfmt")
     put(
       "configSchemaUrl",
-      "https://plugins.dprint.dev/sargunv/dprint-plugin-ktfmt/$PLUGIN_VERSION/schema.json",
+      "https://plugins.dprint.dev/dprint/dprint-plugin-ktfmt/$PLUGIN_VERSION/schema.json",
     )
-    put("updateUrl", "https://plugins.dprint.dev/sargunv/dprint-plugin-ktfmt/latest.json")
+    put("updateUrl", "https://plugins.dprint.dev/dprint/dprint-plugin-ktfmt/latest.json")
+    put("supportsRangeFormatting", false)
+    put("skipStableFormat", false)
+    put("allowPluginOverrideConfig", true)
   }
     .toString()
 
